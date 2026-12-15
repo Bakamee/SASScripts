@@ -1,0 +1,25 @@
+                                                   with table lookup              07:28 Tuesday, December 15, 2026     1
+
+                                              Continent
+                            Obs    Country        ID       CountryName     continent
+
+                             1       US           91       UnitedStates    North America
+                             2       CA           91       Canada          North America
+                             3       DE           93       Germany         Europe
+                             4       ZA           94       SouthAfrica     Africa
+                             5       CN           95       China           Asia
+                             6       AU           96       Australia       Australia/Pacific
+
+
+                                                  without table lookup            07:28 Tuesday, December 15, 2026     2
+
+                                                        Continent
+                                      Obs    Country        ID       CountryName
+
+                                       1       US           91       UnitedStates
+                                       2       CA           91       Canada
+                                       3       DE           93       Germany
+                                       4       ZA           94       SouthAfrica
+                                       5       CN           95       China
+                                       6       AU           96       Australia
+

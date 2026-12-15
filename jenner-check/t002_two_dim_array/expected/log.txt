@@ -1,0 +1,143 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* sample tables for this bundle are created below */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_61318638ed8944219c6c78e203e47ece
+3
+4          data orion.orderfact;
+5            input CustomerID OrderType Quantity;
+6            datalines;
+13         ;
+14         run;
+
+NOTE: The data set ORION.ORDERFACT has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         data orion.shoesales;
+16           length ProductID $12 ProductName $30;
+17           input ProductID $ ProductName :$30. TotalRetailPrice;
+18           datalines;
+24         ;
+25         run;
+
+NOTE: The data set ORION.SHOESALES has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         data orion.productlist;
+27           input ProductID :12. ProductName :$30. ProductLevel;
+28           datalines;
+34         ;
+35         run;
+
+NOTE: The data set ORION.PRODUCTLIST has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_61318638ed8944219c6c78e203e47ece
+38         *******************Practice level 1***************************;
+39
+40         proc print data=orion.orderfact;
+41         run;
+
+NOTE: There were 6 observations read from the data set ORION.ORDERFACT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         data customercoupons;
+44         	array pct{3, 6} _temporary_ (10 10 15 20 20 25 10 15 20 25 25 30 10 15 15 20
+45         		25 25);
+46         	set orion.orderfact(keep=customerID ordertype quantity);
+47         	CouponValue=pct{orderType, Quantity};
+48         run;
+
+NOTE: There were 6 observations read from the data set ORION.ORDERFACT.
+NOTE: The data set WORK.CUSTOMERCOUPONS has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+49
+50         proc print data=customercoupons(obs=5);
+51         run;
+
+NOTE: There were 5 observations read from the data set WORK.CUSTOMERCOUPONS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         *******************Practice level 2***********************;
+54
+55         data combine(drop=prodln prodid);
+56         	format prodID 2.;
+57         	array msp{21:24, 1:2} _temporary_ (. 70.79 173.79 174.40 . . 29.65 287.8);
+58         	set orion.shoesales;
+59         	prodln=input(substr(productID, 1, 2), 2.);
+60         	prodid=input(substr(productID, 3, 2), 2.);
+61         	AvgPrice=msp{prodln, prodid};
+62         	format AvgPrice dollar12.2;
+63         run;
+
+NOTE: There were 5 observations read from the data set ORION.SHOESALES.
+NOTE: The data set WORK.COMBINE has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64
+65         proc print data=combine(obs=5);
+66         	title "Coupon Value";
+67         run;
+
+NOTE: There were 5 observations read from the data set WORK.COMBINE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         ********************Challenge*************************;
+70         *Copied Code;
+71
+72         data warehouses;
+73         	set orion.productlist(keep=ProductID ProductName ProductLevel
+74         		where=(ProductLevel=1));
+75
+76         	ProdID=put(productID, 12.);
+77         	productLine=input(substr(ProdID, 1, 2), 2.);
+78         	ProductCategory=input(Substr(ProdID, 3, 2), 2.);
+79         	ProductLocID=input(substr(ProdID, 12, 1), 1.);
+80
+81         	if productLine in (21, 22) and productCategory <=2 and ProductlocId <2;
+82         run;
+
+NOTE: There were 4 observations read from the data set ORION.PRODUCTLIST.
+      WHERE ProductLevel=1;
+NOTE: The data set WORK.WAREHOUSES has 1 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+83
+84
+85         *****************************;

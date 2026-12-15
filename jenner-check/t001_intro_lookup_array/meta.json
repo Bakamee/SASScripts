@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_intro_lookup_array",
+  "source_file": "Introduction To Lookups Techniques.sas",
+  "source_blob_sha": "556886ee9f9673373c48531b1788d83139b1703e",
+  "source_commit": "02821a0aaa5e00a555a24376158d5469e6758af9",
+  "notes": "Script copied unchanged except the libname path (now '.'); the orion sample tables it reads are created in autoexec.sas from a few inline rows."
+}

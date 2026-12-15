@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hash_lookup_practice",
+  "source_file": "Using Hash Objects as in Memory lookup technique practice.sas",
+  "source_blob_sha": "173a02de56da6e62a254ca0c62fe2b6bfc7fb53f",
+  "source_commit": "02821a0aaa5e00a555a24376158d5469e6758af9",
+  "notes": "Script copied unchanged except the libname path (now '.'); the orion sample tables it reads are created in autoexec.sas from a few inline rows."
+}

@@ -1,0 +1,52 @@
+                                                 least expensive shoes            07:28 Tuesday, December 15, 2026     1
+
+                                                                             Total
+                                   Obs    ProductID       ProductName     RetailPrice
+
+                                    1     240100200006    Slipper            20.00
+                                    2     240100200005    Sandal             35.00
+                                    3     240100200007    Clog               45.00
+                                    4     220100200003    Court_Shoe         70.25
+                                    5     210100100001    Running_Shoe       90.50
+
+
+                                                     most expensive               07:28 Tuesday, December 15, 2026     2
+
+                                                                            Total
+                                   Obs    ProductID       ProductName    RetailPrice
+
+                                    1     230200100004    Hiking_Boot        150
+                                    2     250100200009    Oxford             140
+                                    3     250100200010    Pump               130
+                                    4     210200100002    Trail_Shoe         120
+                                    5     250100200008    Loafer             110
+
+
+                                                 ranking of shoes sales           07:28 Tuesday, December 15, 2026     3
+
+                                                                                   Total
+                                                                                  Retail
+                               Obs    Rank        ProductID       ProductName      Price
+
+                                 1    Top 1       230200100004    Hiking_Boot     150.00
+                                 2    Top 2       250100200009    Oxford          140.00
+                                 3    Top 3       250100200010    Pump            130.00
+                                 4    Top 4       210200100002    Trail_Shoe      120.00
+                                 5    Top 5       250100200008    Loafer          110.00
+                                 6    Bottom 1    240100200006    Slipper          20.00
+                                 7    Bottom 2    240100200005    Sandal           35.00
+                                 8    Bottom 3    240100200007    Clog             45.00
+                                 9    Bottom 4    220100200003    Court_Shoe       70.25
+                                10    Bottom 5    210100100001    Running_Shoe     90.50
+
+
+                                                     no duplicates                07:28 Tuesday, December 15, 2026     4
+
+                                                       Customer    Order
+                                                Obs       ID        Type
+
+                                                 1         14        1
+                                                 2         19        3
+                                                 3         89        1
+                                                 4       2550        3
+

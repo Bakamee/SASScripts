@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T07:28:58.912000Z",
+  "_captured_run_id": "r_94b97b14b39a4a00a0d6be5fced1724c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 5 observations read from the data set ORION.CONTINENT.",
+    "NOTE: There were 5 observations read from the data set ORION.COUNTRY.",
+    "NOTE: There were 5 observations read from the data set WORK.NEWDESCRIPTIONS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

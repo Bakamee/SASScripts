@@ -1,0 +1,11 @@
+                                                   The Jenner System              07:28 Tuesday, December 15, 2026     1
+
+                                                           Order
+                                      Obs      OrderID      Type    saletype
+
+                                       1     1230000001      1      Retail Sale
+                                       2     1230000002      2      Catalog Sale
+                                       3     1230000003      3      Internet Sale
+                                       4     1230000004      1      Retail Sale
+                                       5     1230000005      2      Catalog Sale
+

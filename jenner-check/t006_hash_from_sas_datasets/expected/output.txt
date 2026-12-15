@@ -1,0 +1,11 @@
+                                                   The Jenner System              07:28 Tuesday, December 15, 2026     1
+
+                                                          Continent
+                              Obs    ContinentName            ID       i    Country    rc
+
+                               1     North_America            91       1      US        0
+                               2     Europe                   93       2      DE        0
+                               3     Africa                   94       3      ZA        0
+                               4     Asia                     95       4      CN        0
+                               5     Australia_Pacific        96       5      AU        0
+

@@ -1,0 +1,37 @@
+                                                   The Jenner System              07:28 Tuesday, December 15, 2026     1
+
+                                                 Customer    Order
+                                          Obs       ID        Type    Quantity
+
+                                           1         89        1          1
+                                           2         89        2          3
+                                           3       2550        3          6
+                                           4         14        1          2
+                                           5         16        2          4
+                                           6         19        3          5
+
+
+                                                   The Jenner System              07:28 Tuesday, December 15, 2026     2
+
+                                            Customer    Order                Coupon
+                                     Obs       ID        Type    Quantity     Value
+
+                                      1         89        1          1         10
+                                      2         89        2          3         20
+                                      3       2550        3          6         25
+                                      4         14        1          2         10
+                                      5         16        2          4         25
+
+
+                                                      Coupon Value                07:28 Tuesday, December 15, 2026     3
+
+                                                                     Total
+                                                                    Retail
+                             Obs    ProductID       ProductName      Price        AvgPrice
+
+                              1     210100100001    Running_Shoe     90.50               .
+                              2     210200100002    Trail_Shoe      120.00          $70.79
+                              3     220100200003    Court_Shoe       70.25         $173.79
+                              4     230200100004    Hiking_Boot     150.00               .
+                              5     240100200005    Sandal           35.00          $29.65
+

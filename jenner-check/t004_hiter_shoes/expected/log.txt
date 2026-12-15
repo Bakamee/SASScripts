@@ -1,0 +1,197 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* sample tables for this bundle are created below */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_26159d51932c4630a5493746c114977d
+3
+4          data orion.shoesales;
+5            length ProductID $12 ProductName $30;
+6            input ProductID $ ProductName :$30. TotalRetailPrice;
+7            datalines;
+19         ;
+20         run;
+
+NOTE: The data set ORION.SHOESALES has 11 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         data orion.orderfact;
+22           input CustomerID OrderType Quantity;
+23           datalines;
+30         ;
+31         run;
+
+NOTE: The data set ORION.ORDERFACT has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_26159d51932c4630a5493746c114977d
+34         **************Practice level 1*******************;
+35
+36         data expensive least;
+37         	drop i;
+38
+39         	if _n_=1 then
+40         		do;
+41
+42         			if 0 then
+43         				set orion.shoesales;
+44         			declare hash expensive(dataset: 'orion.shoesales', multidata : "yes",
+45         				ordered: "ascending");
+46         			expensive.definekey("TotalRetailPrice");
+47         			expensive.definedata("TotalRetailPrice", "ProductID", "productName");
+48         			expensive.definedone();
+49         		end;
+50         	declare hiter h("expensive");
+51         	h.first();
+52
+53         	do i=1 to 5;
+54         		output least;
+55         		h.next();
+56         	end;
+57         	h.last();
+58
+59         	do i=1 to 5;
+60         		output expensive;
+61         		h.prev();
+62         	end;
+63         run;
+NOTE: DATA STEP stopped due to looping.
+
+NOTE: The data set WORK.EXPENSIVE has 5 observations and 3 variables.
+NOTE: The data set WORK.LEAST has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         proc print data=least;
+66         	title "least expensive shoes";
+67         run;
+
+NOTE: There were 5 observations read from the data set WORK.LEAST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc print data=expensive;
+70         	title "most expensive";
+71         run;
+
+NOTE: There were 5 observations read from the data set WORK.EXPENSIVE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         ***************Practice level 2***************;
+74
+75         data group;
+76         	drop i;
+77         length Rank $20.;
+78         	if _n_=1 then
+79         		do;
+80
+81         			if 0 then
+82         				set orion.shoesales;
+83         			declare hash expensive(dataset: 'orion.shoesales', multidata : "NO",
+84         				ordered: "ascending");
+85         			expensive.definekey("TotalRetailPrice");
+86         			expensive.definedata("TotalRetailPrice", "ProductID", "productName");
+87         			expensive.definedone();
+88         		end;
+89         	declare hiter h("expensive");
+90         	h.last();
+91
+92         	do i=1 to 5;
+93         		Rank=CATX("", "Top", i);
+94         		output;
+95         		h.prev();
+96         	end;
+97         	h.first();
+98
+99         	do i=1 to 5;
+100        		rank=CATX("", "Bottom", i);
+101        		output;
+102        		h.next();
+103        	end;
+104        run;
+NOTE: DATA STEP stopped due to looping.
+
+NOTE: The data set WORK.GROUP has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        proc print data=group;
+107        	title "ranking of shoes sales";
+108        run;
+
+NOTE: There were 10 observations read from the data set WORK.GROUP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        ******************Challenge******************;
+111
+112        data different;
+113        	drop rc;
+114
+115        	if _n_=1 then
+116        		do;
+117
+118        			if 0 then
+119        				set orion.orderfact(keep=customerID ordertype) nobs=totobs;
+120        			declare hash h(dataset: "orion.orderfact", multidata: "No", ordered: "Ascending");
+121        			h.definekey("CustomerID", "ordertype");
+122        			h.definedata("CustomerID", "ordertype");
+123        			h.definedone();
+124        		declare hiter o("h");
+125        			o.first();
+126        		end;
+127        rc = 0;
+128        	do while(rc = 0);
+129        		output;
+130        		rc=o.next();
+131        		putlog rc;
+132        	end;
+133        run;
+0
+0
+0
+160038
+NOTE: DATA STEP stopped due to looping.
+
+NOTE: The data set WORK.DIFFERENT has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134        proc print data= different(obs=5);
+135        title 'no duplicates';
+136        run;
+
+NOTE: There were 4 observations read from the data set WORK.DIFFERENT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
