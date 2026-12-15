@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_one_dim_array_practice",
+  "source_file": "Using one dimensional arrays to perform table lookups Practice.sas",
+  "source_blob_sha": "539ed2202337f27c0d5204afdd9fd1634a98d234",
+  "source_commit": "02821a0aaa5e00a555a24376158d5469e6758af9",
+  "notes": "Script copied unchanged except the libname path (now '.'); the orion sample tables it reads are created in autoexec.sas from a few inline rows."
+}

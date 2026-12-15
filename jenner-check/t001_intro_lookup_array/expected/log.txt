@@ -1,0 +1,62 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* sample tables for this bundle are created below */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a5e0414f2781464aa0aa2c2def5fc450
+3
+4          data orion.country;
+5            input Country $ ContinentID CountryName :$20.;
+6            datalines;
+13         ;
+14         run;
+
+NOTE: The data set ORION.COUNTRY has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a5e0414f2781464aa0aa2c2def5fc450
+17
+18
+19         data countryinfo();
+20         	array contName{91:96} $30 _temporary_ ("North America", "", "Europe", "Africa" "Asia",
+21         		"Australia/Pacific") ;
+22         		set orion.country;
+23         		continent = contName(continentID);
+24         run;
+
+NOTE: There were 6 observations read from the data set ORION.COUNTRY.
+NOTE: The data set WORK.COUNTRYINFO has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+25
+26         proc print data=countryinfo;
+27         title "with table lookup";
+28         run;
+
+NOTE: There were 6 observations read from the data set WORK.COUNTRYINFO.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         proc print data= orion.country;
+31         title "without table lookup";
+32         run;
+
+NOTE: There were 6 observations read from the data set ORION.COUNTRY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

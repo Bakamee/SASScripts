@@ -1,0 +1,70 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* sample tables for this bundle are created below */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_445d51a9dd3741d485957e1d9ca018fb
+3
+4          data orion.orders;
+5            input OrderID OrderType CustomerID;
+6            datalines;
+13         ;
+14         run;
+
+NOTE: The data set ORION.ORDERS has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_445d51a9dd3741d485957e1d9ca018fb
+17         ********Practice********;
+18
+19         data descriptions;
+20         	length saletype $30.;
+21
+22         	if _n_=1 then
+23         		do;
+24         			declare hash T();
+25         			T.definekey("ordertype");
+26         			T.definedata('saletype');
+27         			T.definedone();
+28         			T.add(key: 1, data: "Retail Sale");
+29         			T.add(key: 2, data: "Catalog Sale");
+30         			T.add(key: 3, data: "Internet Sale");
+31         		end;
+32         	set orion.orders;
+33         	rc = T.find(key: ordertype);
+34         	putlog rc=;
+35         	drop rc;
+36         run;
+NOTE: Variable saletype is uninitialized.
+rc=0
+rc=0
+rc=0
+rc=0
+rc=0
+rc=0
+
+NOTE: There were 6 observations read from the data set ORION.ORDERS.
+NOTE: The data set WORK.DESCRIPTIONS has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         proc print data= descriptions(obs = 5);
+39         var OrderID OrderType SaleType;
+40         run;
+
+NOTE: There were 5 observations read from the data set WORK.DESCRIPTIONS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

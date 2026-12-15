@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T07:28:58.923241Z",
+  "_captured_run_id": "r_445d51a9dd3741d485957e1d9ca018fb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 6 observations read from the data set ORION.ORDERS.",
+    "NOTE: There were 5 observations read from the data set WORK.DESCRIPTIONS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

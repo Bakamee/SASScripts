@@ -1,0 +1,262 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* sample tables for this bundle are created below */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9bb3755cdd6e4a388cca62b7f9f8a7c1
+3
+4          data orion.retail;
+5            input OrderID OrderDate :date9.;
+6            format OrderDate date9.;
+7            datalines;
+12         ;
+13         run;
+
+NOTE: The data set ORION.RETAIL has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         data orion.retailinformation;
+15           length Statistic $20;
+16           input Statistic $ Month1-Month12;
+17           datalines;
+19         ;
+20         run;
+
+NOTE: The data set ORION.RETAILINFORMATION has 1 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         data orion.shoestats;
+22           input Statistic $ Product21 Product22 Product23 Product24;
+23           datalines;
+26         ;
+27         run;
+
+NOTE: The data set ORION.SHOESTATS has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         data orion.orderfact;
+29           input CustomerID OrderType OrderDate :date9. DeliveryDate :date9. Quantity;
+30           format OrderDate DeliveryDate date9.;
+31           datalines;
+37         ;
+38         run;
+
+NOTE: The data set ORION.ORDERFACT has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9bb3755cdd6e4a388cca62b7f9f8a7c1
+41         *********************Practice level***********************;
+42
+43         proc print data=orion.retail(obs=5);
+44         run;
+
+NOTE: There were 4 observations read from the data set ORION.RETAIL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         proc print data=orion.retailinformation(obs=5);
+47         run;
+
+NOTE: There were 1 observations read from the data set ORION.RETAILINFORMATION.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         data compare(drop=statistic);
+50         	drop month1-month12;
+51         	array mon{12} Month1-Month12;
+52
+53         	if _n_=1 then
+54         		set orion.retailinformation(where=(Statistic="MedianRetailPrice"));
+55         	set orion.retail;
+56         	month=month(orderdate);
+57         	MedianRetailPrice=mon{month};
+58         	format medianRetailPrice dollar12.2;
+59         run;
+
+NOTE: There were 4 observations read from the data set ORION.RETAIL.
+NOTE: There were 1 observations read from the data set ORION.RETAILINFORMATION.
+      WHERE Statistic='MedianRetailPrice';
+NOTE: The data set WORK.COMPARE has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+60
+61         proc print data=compare(obs=5);
+62         run;
+
+NOTE: There were 4 observations read from the data set WORK.COMPARE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         ********************level 2***************************;
+65
+66         proc print data=orion.shoestats;
+67         run;
+
+NOTE: There were 2 observations read from the data set ORION.SHOESTATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         data trans;
+70         	drop i;
+71         	set orion.shoestats;
+72         	array prod{21:24} product21-product24;
+73
+74         	do i=21 to 24;
+75         		value=prod{i};
+76         		output;
+77         	end;
+78         run;
+
+NOTE: There were 2 observations read from the data set ORION.SHOESTATS.
+NOTE: The data set WORK.TRANS has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         data trans;
+81         	drop product21-product24;
+82         	array prod{21:24} product21-product24;
+83         	set orion.shoestats;
+84
+85         	do Productline=21 to 24;
+86         		value=prod{productline};
+87         		output;
+88         	end;
+89         run;
+
+NOTE: There were 2 observations read from the data set ORION.SHOESTATS.
+NOTE: The data set WORK.TRANS has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         proc print data=trans;
+92         run;
+
+NOTE: There were 8 observations read from the data set WORK.TRANS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93
+94         *******************Challenge**********************;
+95         *Copied code;
+96
+97         proc sort data=orion.orderfact out=neworderfact(keep=customerID ordertype
+98         		orderdate deliverydate quantity);
+99         	where customerID in (89, 2550) and year(orderdate)=2011;
+100        	by ordertype;
+101        run;
+NOTE: There were 4 observations read from the data set ORION.ORDERFACT.
+      WHERE customerID in (89, 2550) and (YEAR(orderdate)=2011);
+NOTE: The data set WORK.NEWORDERFACT has 4 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        proc print data=neworderfact;
+104        run;
+
+NOTE: There were 4 observations read from the data set WORK.NEWORDERFACT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        proc sql print;
+107        	title "Count by order type";
+108        	create table total as select orderType, count(*) as count from neworderfact
+109        		group by ordertype;
+NOTE: Table WORK.TOTAL created, with 3 rows and 2 columns.
+110        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+111
+112        proc print data=total;
+113        run;
+
+NOTE: There were 3 observations read from the data set WORK.TOTAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115        **************************;
+116
+117        data all;
+118        	array ordt{*} orderdate1-orderdate4;
+119        	array deldt{*} delivereddate1-delivereddate4;
+120        	array q{*} quantity1-quantity4;
+121        	format orderdate1-orderdate4 delivereddate1-delivereddate4 date9.;
+122        	N=0;
+123
+124        	do until(last.ordertype);
+125        		set neworderfact;
+126        		by ordertype;
+127        		N+1;
+128        		ordt{N}=orderdate;
+129        		deldt{N}=deliverydate;
+130        		q{N}=Quantity;
+131        	end;
+132        run;
+
+NOTE: There were 4 observations read from the data set WORK.NEWORDERFACT.
+NOTE: The data set WORK.ALL has 3 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133
+134        proc print data= all;
+135        run;
+
+NOTE: There were 3 observations read from the data set WORK.ALL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

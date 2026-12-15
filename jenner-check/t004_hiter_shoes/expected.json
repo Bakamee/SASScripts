@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T07:28:58.934307Z",
+  "_captured_run_id": "r_26159d51932c4630a5493746c114977d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 5 observations read from the data set WORK.LEAST.",
+    "NOTE: There were 5 observations read from the data set WORK.EXPENSIVE.",
+    "NOTE: There were 10 observations read from the data set WORK.GROUP.",
+    "NOTE: There were 4 observations read from the data set WORK.DIFFERENT."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

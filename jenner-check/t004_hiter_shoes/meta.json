@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_hiter_shoes",
+  "source_file": "Using Hiter objects Practice.sas",
+  "source_blob_sha": "0022c3b56426e5fc2f709ae72464f7a9af973ef4",
+  "source_commit": "02821a0aaa5e00a555a24376158d5469e6758af9",
+  "notes": "Script copied unchanged except the libname path (now '.'); the orion sample tables it reads are created in autoexec.sas from a few inline rows."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_hash_from_sas_datasets",
+  "source_file": "Populating Hash objects with data from sas datasets.sas",
+  "source_blob_sha": "30c53b89c9da7162c6bc5d45d7481832ee138f69",
+  "source_commit": "02821a0aaa5e00a555a24376158d5469e6758af9",
+  "notes": "Script copied unchanged except the libname path (now '.'); the orion sample tables it reads are created in autoexec.sas from a few inline rows."
+}
